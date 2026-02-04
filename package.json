@@ -1,6 +1,6 @@
 {
   "name": "cypress-merge-reporter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A Cypress plugin that generates beautiful two HTML reports with detailed and overview modes",
   "main": "index.js",
   "scripts": {
@@ -23,10 +23,10 @@
     "dayjs": "^1.11.10"
   },
   "peerDependencies": {
-    "cypress": ">=15.0.0"
+    "cypress": ">=13.0.0"
   },
   "devDependencies": {
-    "cypress": "^15.0.0"
+    "cypress": "^13.0.0"
   },
   "files": [
     "index.js",

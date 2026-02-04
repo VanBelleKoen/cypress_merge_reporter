@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        nav {
+            background: #333;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: inline-block;
+        }
+        nav a:hover {
+            background: #555;
+        }
+        .container {
+            padding: 20px;
+        }
+        input, select, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 10px 20px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .error-message {
+            color: red;
+            padding: 10px;
+            background: #ffebee;
+            border: 1px solid red;
+            margin: 10px 0;
+            display: none;
+        }
+        .success-message {
+            color: green;
+            padding: 10px;
+            background: #e8f5e9;
+            border: 1px solid green;
+            margin: 10px 0;
+            display: none;
+        }
+        .product-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .product-title {
+            font-weight: bold;
+        }
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+        }
+        .cart-count {
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 5px 10px;
+            margin-left: 5px;
+        }
+        .mobile-menu-toggle {
+            display: none;
+        }
+        footer {
+            background: #333;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            nav a {
+                display: none;
+            }
+            .mobile-menu {
+                display: none;
+                background: #444;
+                padding: 10px;
+            }
+            .mobile-menu.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-icon" onclick="showCart()">
+        🛒 <span class="cart-count">0</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#login">Login</a>
+        <a href="#profile">Profile</a>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰ Menu</button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+    </div>
+
+    <div class="container">
+        <div id="home" class="page">
+            <h1>Welcome to Test App</h1>
+            <p>This is a test application for Cypress testing.</p>
+        </div>
+
+        <div id="login" class="page" style="display:none;">
+            <h2>Login</h2>
+            <form onsubmit="return handleLogin(event)">
+                <input type="email" name="email" placeholder="Email" required><br>
+                <input type="password" name="password" placeholder="Password" required><br>
+                <button type="submit">Login</button>
+            </form>
+            <div class="error-message" id="loginError"></div>
+        </div>
+
+        <div id="products" class="page" style="display:none;">
+            <h2>Products</h2>
+            <input type="text" name="search" placeholder="Search products...">
+            <button type="submit" onclick="searchProducts()">Search</button>
+            <select name="category" onchange="filterByCategory(this.value)">
+                <option value="all">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Books">Books</option>
+                <option value="Clothing">Clothing</option>
+            </select>
+            <div id="productList">
+                <div class="product-item" data-category="Electronics">
+                    <div>
+                        <div class="product-title">Laptop Electronics</div>
+                        <p>High-performance laptop</p>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-item" data-category="Electronics">
+                    <div>
+                        <div class="product-title">Phone Electronics</div>
+                        <p>Smartphone with great features</p>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-item" data-category="Books">
+                    <div>
+                        <div class="product-title">JavaScript Book</div>
+                        <p>Learn JavaScript</p>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="checkout" class="page" style="display:none;">
+            <h2>Checkout</h2>
+            <form onsubmit="return handleCheckout(event)">
+                <input type="text" name="name" placeholder="Full Name" required><br>
+                <input type="text" name="address" placeholder="Address" required><br>
+                <input type="text" name="city" placeholder="City" required><br>
+                <input type="text" name="zipcode" placeholder="Zip Code" required><br>
+                <button type="submit">Complete Order</button>
+            </form>
+            <div class="error-message" id="checkoutError"></div>
+            <div class="success-message" id="checkoutSuccess"></div>
+        </div>
+
+        <div id="profile" class="page" style="display:none;">
+            <h2>User Profile</h2>
+            <div class="profile-name">John Doe</div>
+            <div class="profile-email">john@example.com</div>
+            <form onsubmit="return updateProfile(event)">
+                <input type="text" name="name" value="John Doe" required><br>
+                <button type="submit">Update Profile</button>
+            </form>
+            <a href="#" class="change-password-link" onclick="showPasswordForm()">Change Password</a>
+            <div id="passwordForm" style="display:none; margin-top:20px;">
+                <form onsubmit="return changePassword(event)">
+                    <input type="password" name="currentPassword" placeholder="Current Password" required><br>
+                    <input type="password" name="newPassword" placeholder="New Password" required><br>
+                    <input type="password" name="confirmPassword" placeholder="Confirm Password" required><br>
+                    <button type="submit">Change Password</button>
+                </form>
+            </div>
+            <div class="success-message" id="profileSuccess"></div>
+            <div class="error-message" id="profileError"></div>
+        </div>
+
+        <div id="cart" class="page" style="display:none;">
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <button class="checkout-button" onclick="goToCheckout()">Proceed to Checkout</button>
+        </div>
+
+        <div id="dashboard" class="page" style="display:none;">
+            <h2>Dashboard</h2>
+            <p>Welcome to your dashboard!</p>
+        </div>
+
+        <div id="about" class="page" style="display:none;">
+            <h2>About Us</h2>
+            <p>This is the about page.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Test Application. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+        let cartItems = [];
+
+        // Navigation
+        document.querySelectorAll('nav a, .mobile-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('href').substring(1);
+                showPage(pageId);
+            });
+        });
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = e.target.email.value;
+            const password = e.target.password.value;
+            
+            if (email === 'user@example.com' && password === 'password123') {
+                window.location.hash = 'dashboard';
+                showPage('dashboard');
+            } else {
+                const errorEl = document.getElementById('loginError');
+                errorEl.textContent = 'Invalid credentials';
+                errorEl.style.display = 'block';
+            }
+            return false;
+        }
+
+        function addToCart(button) {
+            cartCount++;
+            document.querySelector('.cart-count').textContent = cartCount;
+            const productItem = button.closest('.product-item');
+            cartItems.push(productItem.cloneNode(true));
+        }
+
+        function showCart() {
+            showPage('cart');
+            const cartContainer = document.getElementById('cartItems');
+            cartContainer.innerHTML = '';
+            cartItems.forEach((item, index) => {
+                const cartItem = item.cloneNode(true);
+                const removeBtn = document.createElement('button');
+                removeBtn.textContent = 'Remove';
+                removeBtn.className = 'remove-item';
+                removeBtn.onclick = () => removeFromCart(index);
+                cartItem.querySelector('.add-to-cart').replaceWith(removeBtn);
+                cartContainer.appendChild(cartItem);
+            });
+        }
+
+        function removeFromCart(index) {
+            cartItems.splice(index, 1);
+            cartCount--;
+            document.querySelector('.cart-count').textContent = cartCount;
+            showCart();
+        }
+
+        function goToCheckout() {
+            showPage('checkout');
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            const successEl = document.getElementById('checkoutSuccess');
+            successEl.textContent = 'Order placed successfully!';
+            successEl.style.display = 'block';
+            cartCount = 0;
+            cartItems = [];
+            document.querySelector('.cart-count').textContent = '0';
+            return false;
+        }
+
+        function searchProducts() {
+            const searchValue = document.querySelector('input[name="search"]').value.toLowerCase();
+            const products = document.querySelectorAll('.product-item');
+            products.forEach(product => {
+                const title = product.querySelector('.product-title').textContent.toLowerCase();
+                product.style.display = title.includes(searchValue) ? 'flex' : 'none';
+            });
+        }
+
+        function filterByCategory(category) {
+            const products = document.querySelectorAll('.product-item');
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'flex';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        function updateProfile(e) {
+            e.preventDefault();
+            const successEl = document.getElementById('profileSuccess');
+            successEl.textContent = 'Profile updated successfully!';
+            successEl.style.display = 'block';
+            setTimeout(() => successEl.style.display = 'none', 3000);
+            return false;
+        }
+
+        function showPasswordForm() {
+            document.getElementById('passwordForm').style.display = 'block';
+            return false;
+        }
+
+        function changePassword(e) {
+            e.preventDefault();
+            const newPass = e.target.newPassword.value;
+            const confirmPass = e.target.confirmPassword.value;
+            
+            if (newPass !== confirmPass) {
+                const errorEl = document.getElementById('profileError');
+                errorEl.textContent = 'Passwords do not match';
+                errorEl.style.display = 'block';
+                setTimeout(() => errorEl.style.display = 'none', 3000);
+            } else {
+                const successEl = document.getElementById('profileSuccess');
+                successEl.textContent = 'Password changed successfully!';
+                successEl.style.display = 'block';
+                document.getElementById('passwordForm').style.display = 'none';
+                e.target.reset();
+                setTimeout(() => successEl.style.display = 'none', 3000);
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>

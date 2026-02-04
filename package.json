@@ -1,0 +1,36 @@
+{
+  "name": "cypress-merge-reporter",
+  "version": "1.0.0",
+  "description": "A Cypress plugin that generates beautiful two HTML reports with detailed and overview modes",
+  "main": "index.js",
+  "scripts": {
+    "test": "cypress run",
+    "test:headed": "cypress run --headed",
+    "test:demo": "cypress run --spec 'cypress/e2e/**/*.cy.js'"
+  },
+  "keywords": [
+    "cypress",
+    "reporter",
+    "testing",
+    "html-report",
+    "test-reporter",
+    "cypress-plugin"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "fs-extra": "^11.2.0",
+    "dayjs": "^1.11.10"
+  },
+  "peerDependencies": {
+    "cypress": ">=15.0.0"
+  },
+  "devDependencies": {
+    "cypress": "^15.0.0"
+  },
+  "files": [
+    "index.js",
+    "support.js",
+    "src/"
+  ]
+}

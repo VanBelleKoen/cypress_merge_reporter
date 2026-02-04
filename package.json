@@ -1,6 +1,6 @@
 {
   "name": "cypress-merge-reporter",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A Cypress plugin that generates beautiful two HTML reports with detailed and overview modes",
   "main": "index.js",
   "scripts": {
@@ -18,6 +18,14 @@
   ],
   "author": "",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VanBelleKoen/cypress_merge_reporter.git"
+  },
+  "homepage": "https://github.com/VanBelleKoen/cypress_merge_reporter#readme",
+  "bugs": {
+    "url": "https://github.com/VanBelleKoen/cypress_merge_reporter/issues"
+  },
   "dependencies": {
     "fs-extra": "^11.2.0",
     "dayjs": "^1.11.10"
